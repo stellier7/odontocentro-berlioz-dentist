@@ -16,6 +16,9 @@ const config = {
   // ---------------------------------------------------------------------------
   defaultLanguage: "es",
 
+  /** Absolute site URL for share previews (optional). Example: "https://odontocentroberlioz.com" */
+  siteUrl: "",
+
   // ---------------------------------------------------------------------------
   // PRACTICE INFO
   // ---------------------------------------------------------------------------

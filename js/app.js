@@ -79,6 +79,36 @@
     return value[lang] || value.es || value.en || "";
   }
 
+  function absoluteUrl(path) {
+    if (!path) return "";
+    if (/^https?:\/\//i.test(path)) return path;
+    const base = (cfg.siteUrl || `${window.location.origin}`).replace(/\/$/, "");
+    return `${base}/${path.replace(/^\//, "")}`;
+  }
+
+  function setMetaContent(selector, content) {
+    if (!content) return;
+    const el = document.querySelector(selector);
+    if (el) el.setAttribute("content", content);
+  }
+
+  function updateSocialMeta() {
+    const name = cfg.practice.name;
+    const description = `${name} — ${localized(cfg.practice.tagline)}`;
+    const shareImage = cfg.branding?.logoUrl || cfg.branding?.heroImageUrl;
+    const pageUrl = cfg.siteUrl || `${window.location.origin}${window.location.pathname}`;
+
+    setMetaContent('meta[property="og:title"]', name);
+    setMetaContent('meta[property="og:site_name"]', name);
+    setMetaContent('meta[property="og:description"]', description);
+    setMetaContent('meta[property="og:image"]', absoluteUrl(shareImage));
+    setMetaContent('meta[property="og:url"]', pageUrl);
+
+    setMetaContent('meta[name="twitter:title"]', name);
+    setMetaContent('meta[name="twitter:description"]', description);
+    setMetaContent('meta[name="twitter:image"]', absoluteUrl(shareImage));
+  }
+
   // -------------------------------------------------------------------------
   // Branding tokens from config
   // -------------------------------------------------------------------------
@@ -105,6 +135,8 @@
         `${cfg.practice.name} — ${localized(cfg.practice.tagline)}`
       );
     }
+
+    updateSocialMeta();
 
     renderBrand();
     renderNav();

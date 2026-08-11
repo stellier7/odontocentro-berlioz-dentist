@@ -17,7 +17,7 @@ const config = {
   defaultLanguage: "es",
 
   /** Absolute site URL for share previews (optional). Example: "https://odontocentroberlioz.com" */
-  siteUrl: "",
+  siteUrl: "https://odontocentro-berlioz-dentist.vercel.app",
 
   // ---------------------------------------------------------------------------
   // PRACTICE INFO
